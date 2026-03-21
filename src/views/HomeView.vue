@@ -1,10 +1,10 @@
 <script setup>
 // import TheWelcome from '../components/TheWelcome.vue'
-import TeachableML from './TeachableML.vue';
+import TeachableSection from './TeachableSection.vue';
 </script>
 
 <template>
-  <main> 
-    <TeachableML/>
+  <main>
+    <TeachableSection/>
   </main>
 </template>
