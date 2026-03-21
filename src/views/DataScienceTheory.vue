@@ -38,7 +38,7 @@
 
     <!-- WHY Section - Why Study Data Science -->
     <div
-      class=" rounded-2xl py-6   mb-12"
+      class=" rounded-2xl py-6 my-16"
     >
 
       <div class="flex items-center justify-center  gap-4">
