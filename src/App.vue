@@ -1,85 +1,30 @@
 <script setup>
 import { RouterLink, RouterView } from 'vue-router'
-import HelloWorld from './components/HelloWorld.vue'
+import Message from './components/Message.vue'
 </script>
 
 <template>
   <header>
-    <img alt="Vue logo" class="logo" src="@/assets/logo.svg" width="125" height="125" />
+    <!-- <img alt="Vue logo" class="logo" src="@/assets/logo.svg" width="125" height="125" /> -->
 
     <div class="wrapper">
-      <HelloWorld msg="You did it!" />
+      <Message msg="Making Data Science fun!" />
 
-      <nav>
-        <RouterLink to="/">Home</RouterLink>
-        <RouterLink to="/about">About</RouterLink>
-      </nav>
+      <nav class="   py-4 mb-4 flex justify-center gap-3 px-100">
+        <div class="w-fit bg-gray-900  text-sm py-2 rounded-full px-1">
+
+        <RouterLink to="/" class="hover:bg-[#B10000] transition px-4 py-2 text-white rounded-full">FruitRival</RouterLink>
+        <RouterLink to="/teachable-ml" class="hover:bg-[#B10000] transition px-4 py-2 text-white  rounded-full">Teachable Machine</RouterLink>
+        <RouterLink to="/word-cloud" class="hover:bg-[#B10000] transition px-4 py-2 text-white  rounded-full">Word Cloud</RouterLink>
+        <RouterLink to="/about" class="hover:bg-[#B10000] transition px-4 py-2 text-white  rounded-full">Chat with an AI</RouterLink>
+
+        </div> </nav>
+
     </div>
   </header>
-
   <RouterView />
+
+<!-- <footer>
+  <h1>Welcome All</h1>
+</footer> -->
 </template>
-
-<style scoped>
-header {
-  line-height: 1.5;
-  max-height: 100vh;
-}
-
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
-}
-
-nav {
-  width: 100%;
-  font-size: 12px;
-  text-align: center;
-  margin-top: 2rem;
-}
-
-nav a.router-link-exact-active {
-  color: var(--color-text);
-}
-
-nav a.router-link-exact-active:hover {
-  background-color: transparent;
-}
-
-nav a {
-  display: inline-block;
-  padding: 0 1rem;
-  border-left: 1px solid var(--color-border);
-}
-
-nav a:first-of-type {
-  border: 0;
-}
-
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
-
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
-
-  nav {
-    text-align: left;
-    margin-left: -1rem;
-    font-size: 1rem;
-
-    padding: 1rem 0;
-    margin-top: 1rem;
-  }
-}
-</style>
