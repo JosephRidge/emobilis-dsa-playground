@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import TeachableSection from '@/views/TeachableSection.vue'
 import WordCloudSection from '@/views/WordCloudSection.vue'
+import FruitRival from '@/views/FruitRival.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -10,6 +11,11 @@ const router = createRouter({
       path: '/',
       name: 'home',
       component: HomeView,
+    },
+    {
+      path: '/fruit-rival',
+      name: 'fruit-rival',
+      component: FruitRival,
     },
     {
       path: '/teachable-ml',

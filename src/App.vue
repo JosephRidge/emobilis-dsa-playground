@@ -1,30 +1,73 @@
 <script setup>
 import { RouterLink, RouterView } from 'vue-router'
-import Message from './components/Message.vue'
+import Message from './components/MessageTitle.vue'
 </script>
 
 <template>
   <header>
-    <!-- <img alt="Vue logo" class="logo" src="@/assets/logo.svg" width="125" height="125" /> -->
-
     <div class="wrapper">
       <Message msg="Making Data Science fun!" />
 
-      <nav class="   py-4 mb-4 flex justify-center gap-3 px-100">
-        <div class="w-fit bg-gray-900  text-sm py-2 rounded-full px-1">
+      <!-- Navigation Bar -->
+      <nav class="bg-gradient-to-r from-gray-900 to-gray-800 border-b border-gray-700 shadow-lg">
+        <div class="container mx-auto px-4">
+          <div class="flex flex-wrap justify-center items-center gap-1 py-3">
 
-        <RouterLink to="/" class="hover:bg-[#B10000] transition px-4 py-2 text-white rounded-full">FruitRival</RouterLink>
-        <RouterLink to="/teachable-ml" class="hover:bg-[#B10000] transition px-4 py-2 text-white  rounded-full">Teachable Machine</RouterLink>
-        <RouterLink to="/word-cloud" class="hover:bg-[#B10000] transition px-4 py-2 text-white  rounded-full">Word Cloud</RouterLink>
-        <RouterLink to="/about" class="hover:bg-[#B10000] transition px-4 py-2 text-white  rounded-full">Chat with an AI</RouterLink>
+            <RouterLink
+              to="/fruit-rival"
+              class="px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200"
+              :class="$route.path === '/fruit-rival'
+                ? 'bg-red-600 text-white shadow-md'
+                : 'text-gray-300 hover:text-white hover:bg-gray-700'"
+            >
+            FruitRival
+            </RouterLink>
 
-        </div> </nav>
+            <RouterLink
+              to="/teachable-ml"
+              class="px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200"
+              :class="$route.path === '/teachable-ml'
+                ? 'bg-red-600 text-white shadow-md'
+                : 'text-gray-300 hover:text-white hover:bg-gray-700'"
+            >
+            Teachable Machine
+            </RouterLink>
 
+            <RouterLink
+              to="/word-cloud"
+              class="px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200"
+              :class="$route.path === '/word-cloud'
+                ? 'bg-red-600 text-white shadow-md'
+                : 'text-gray-300 hover:text-white hover:bg-gray-700'"
+            >
+              Word Cloud
+            </RouterLink>
+
+            <RouterLink
+              to="/about"
+              class="px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200"
+              :class="$route.path === '/about'
+                ? 'bg-red-600 text-white shadow-md'
+                : 'text-gray-300 hover:text-white hover:bg-gray-700'"
+            >
+            Chat with AI
+            </RouterLink>
+
+          </div>
+        </div>
+      </nav>
     </div>
   </header>
-  <RouterView />
 
-<!-- <footer>
-  <h1>Welcome All</h1>
-</footer> -->
+  <main class="container mx-auto px-4 py-8">
+    <RouterView />
+  </main>
 </template>
+
+<style scoped>
+/* Optional: smooth transitions */
+.router-link-active {
+  background-color: rgb(220 38 38);
+  color: white;
+}
+</style>
