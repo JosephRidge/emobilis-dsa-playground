@@ -3,14 +3,15 @@ import HomeView from '../views/HomeView.vue'
 import TeachableSection from '@/views/TeachableSection.vue'
 import WordCloudSection from '@/views/WordCloudSection.vue'
 import FruitRival from '@/views/FruitRival.vue'
+import DataScienceTheory from '@/views/DataScienceTheory.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
       path: '/',
-      name: 'home',
-      component: HomeView,
+      name: 'data-science-theory',
+      component: DataScienceTheory,
     },
     {
       path: '/fruit-rival',

@@ -72,7 +72,7 @@ import Message from './components/MessageTitle.vue'
           © {{ new Date().getFullYear() }} <span class="font-semibold text-gray-500">Joseph Ridge</span>. All rights reserved.
         </p>
         <p class="text-xs text-gray-400 mt-1">
-          Built with ❤️ for curious minds at Emobilis
+          Built with ❤️ for curious minds at eMobilis Technology Training Institute
         </p>
       </div>
 
