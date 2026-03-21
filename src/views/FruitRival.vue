@@ -5,6 +5,9 @@
       <div class="flex flex-col lg:flex-row gap-8 mb-12 py-16">
         <!-- Left Side - Description -->
         <div class="lg:w-1/2 flex flex-col justify-center">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="text-red-600 text-sm tracking-wider">LEARNING PATTERNS</span>
+          </div>
           <h2 class="text-4xl lg:text-5xl font-black text-gray-900 leading-tight mb-4">
             Build Your <span class="text-red-600">Pattern</span>
           </h2>
@@ -15,7 +18,8 @@
 
           <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded-r-xl">
             <p class="text-gray-700">
-              The AI starts with <strong class="text-red-600">zero knowledge</strong>, it learns only from what gets revealed. Click fruits to build your pattern (2–6 fruits).
+              The AI starts with <strong class="text-red-600">zero knowledge</strong>, it learns
+              only from what gets revealed. Click fruits to build your pattern (2–6 fruits).
             </p>
           </div>
         </div>
@@ -23,7 +27,8 @@
         <!-- Right Side - Builder Area -->
         <div class="lg:w-1/2 rounded-2xl shadow-xl/20 border border-gray-200 bg-gray-50 p-6">
           <p class="text-gray-600 mb-4">
-            <strong class="text-red-600">Build your sequence:</strong> Click fruits to create a repeating pattern
+            <strong class="text-red-600">Build your sequence:</strong> Click fruits to create a
+            repeating pattern
           </p>
 
           <!-- Fruit buttons -->
@@ -99,19 +104,21 @@
           <h2 class="text-3xl lg:text-4xl font-black text-gray-900 leading-tight mb-2">
             <span class="text-red-600">You</span> vs <span class="text-cyan-600">Machine</span>
           </h2>
-          <p class="text-gray-600">Can you beat the AI? Watch it learn your pattern in real-time!</p>
+          <p class="text-gray-600">
+            Can you beat the AI? Watch it learn your pattern in real-time!
+          </p>
         </div>
         <div class="lg:w-1/3">
           <div class="bg-gray-50 rounded-xl p-3 border border-gray-200">
             <div class="text-xs text-gray-500">Your Pattern:</div>
-            <div class=" text-sm text-gray-700">{{ patternPreview }}</div>
+            <div class="text-sm text-gray-700">{{ patternPreview }}</div>
           </div>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- Sequence Panel - Full Width -->
-        <div class="lg:col-span-2 bg-white rounded-2xl  border border-gray-300 p-6">
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-gray-300 p-6">
           <div class="flex items-center justify-between mb-4">
             <div class="flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-green-500"></span>
@@ -141,13 +148,13 @@
         </div>
 
         <!-- AI Brain Panel -->
-        <div class="bg-white rounded-2xl   border border-gray-300 p-6">
+        <div class="bg-white rounded-2xl border border-gray-300 p-6">
           <div class="flex items-center justify-between mb-4">
             <div class="flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-cyan-500"></span>
               <h3 class="font-bold text-gray-800">AI Brain</h3>
             </div>
-            <div class="text-xs text-gray-400 ">{{ totalRounds }} observations</div>
+            <div class="text-xs text-gray-400">{{ totalRounds }} observations</div>
           </div>
 
           <div v-for="fruit in fruits" :key="fruit.key" class="flex items-center gap-3 mb-4">
@@ -172,14 +179,18 @@
           </div>
 
           <div class="mt-4 p-4 bg-gray-50 rounded-xl text-center border border-gray-100">
-            <div class="text-xs text-cyan-600  uppercase tracking-wider mb-1">
+            <div class="text-xs text-cyan-600 uppercase tracking-wider mb-1">
               AI's next prediction
             </div>
             <div
               class="flex items-center justify-center gap-3 font-bold text-gray-800"
               v-if="totalRounds > 0"
             >
-              <img :src="getFruitData(aiGuess).svg" :alt="aiGuess" class="w-10 h-10 object-contain" />
+              <img
+                :src="getFruitData(aiGuess).svg"
+                :alt="aiGuess"
+                class="w-10 h-10 object-contain"
+              />
               <span class="text-xl">{{ getFruitData(aiGuess).label }}</span>
             </div>
             <div class="text-gray-400 text-sm" v-else>Waiting for data...</div>
@@ -191,14 +202,14 @@
           <h3 class="font-bold text-gray-800 mb-4">Scoreboard</h3>
           <div class="grid grid-cols-2 gap-4">
             <div class="text-center p-4 rounded-xl bg-yellow-100 border border-yellow-200">
-              <div class="text-xs text-yellow-700  uppercase tracking-wider mb-1">You</div>
+              <div class="text-xs text-yellow-700 uppercase tracking-wider mb-1">You</div>
               <div class="text-4xl font-black text-yellow-600">{{ humanScore }}</div>
               <div class="text-xs text-gray-500 mt-2">
                 {{ humanStreak >= 3 ? '🔥 ' + humanStreak + ' streak!' : '' }}
               </div>
             </div>
             <div class="text-center p-4 rounded-xl bg-cyan-100 border border-cyan-200">
-              <div class="text-xs text-cyan-700  uppercase tracking-wider mb-1">Machine</div>
+              <div class="text-xs text-cyan-700 uppercase tracking-wider mb-1">Machine</div>
               <div class="text-4xl font-black text-cyan-600">{{ aiScore }}</div>
               <div class="text-xs text-gray-500 mt-2">
                 {{ aiStreak >= 3 ? '🔥 ' + aiStreak + ' streak!' : '' }}
@@ -227,9 +238,12 @@
               :key="fruit.key"
               class="flex flex-col items-center gap-3 px-10 py-5 rounded-2xl border-2 transition-all min-w-[140px]"
               :class="{
-                'border-red-400 bg-white hover:bg-red-50 hover:scale-105 hover:shadow-lg': fruit.key === 'apple',
-                'border-orange-400 bg-white hover:bg-orange-50 hover:scale-105 hover:shadow-lg': fruit.key === 'mango',
-                'border-yellow-400 bg-white hover:bg-yellow-50 hover:scale-105 hover:shadow-lg': fruit.key === 'banana',
+                'border-red-400 bg-white hover:bg-red-50 hover:scale-105 hover:shadow-lg':
+                  fruit.key === 'apple',
+                'border-orange-400 bg-white hover:bg-orange-50 hover:scale-105 hover:shadow-lg':
+                  fruit.key === 'mango',
+                'border-yellow-400 bg-white hover:bg-yellow-50 hover:scale-105 hover:shadow-lg':
+                  fruit.key === 'banana',
               }"
               @click="guess(fruit.key)"
             >
@@ -291,7 +305,7 @@ const emit = defineEmits(['game-complete'])
 const fruits = [
   { key: 'apple', label: 'Apple', svg: appleSvg },
   { key: 'mango', label: 'Mango', svg: mangoSvg },
-  { key: 'banana', label: 'Banana', svg: bananaSvg }
+  { key: 'banana', label: 'Banana', svg: bananaSvg },
 ]
 
 const fruitMap = {
@@ -490,19 +504,19 @@ function guess(humanGuess) {
   // Teaching moments
   if (totalRounds.value === pattern.value.length && showingTeach.value) {
     showTeach(
-      `The AI has just seen your full pattern once. The bars now reflect what it observed — not equal anymore! This is frequency learning: updating beliefs based on data.`
+      `The AI has just seen your full pattern once. The bars now reflect what it observed — not equal anymore! This is frequency learning: updating beliefs based on data.`,
     )
   }
 
   if (totalRounds.value === pattern.value.length * 3 && showingTeach.value) {
     showTeach(
-      `After 3 full cycles, the AI is now using a transition model — it remembers what fruit came after each fruit. Watch the AI guess box — it should start getting more accurate now.`
+      `After 3 full cycles, the AI is now using a transition model — it remembers what fruit came after each fruit. Watch the AI guess box — it should start getting more accurate now.`,
     )
   }
 
   if (totalRounds.value === pattern.value.length * 5 && showingTeach.value) {
     showTeach(
-      `Five full cycles seen. The AI has converged — learned your pattern purely from data. That's machine learning in a nutshell!`
+      `Five full cycles seen. The AI has converged — learned your pattern purely from data. That's machine learning in a nutshell!`,
     )
   }
 }
@@ -518,7 +532,7 @@ function toggleTeach() {
     showTeachBox.value = false
   } else {
     showTeach(
-      `The AI starts with zero knowledge, all bars equal because it has seen nothing. Every revealed fruit updates its counts. No tricks, just data! This is how real ML models start too.`
+      `The AI starts with zero knowledge, all bars equal because it has seen nothing. Every revealed fruit updates its counts. No tricks, just data! This is how real ML models start too.`,
     )
   }
 }
@@ -527,7 +541,7 @@ function revealPattern() {
   const next = pattern.value[patternIndex.value % pattern.value.length]
   const patternText = pattern.value.map((f) => getFruitData(f).label).join(' → ')
   showTeach(
-    `Your pattern: ${patternText} → repeat. Next up: ${getFruitData(next).label}. Compare this to the AI Brain bars — has it figured it out yet?`
+    `Your pattern: ${patternText} → repeat. Next up: ${getFruitData(next).label}. Compare this to the AI Brain bars — has it figured it out yet?`,
   )
   showTeachBox.value = true
 }

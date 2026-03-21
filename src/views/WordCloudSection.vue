@@ -4,6 +4,10 @@
     <div class="flex flex-col lg:flex-row gap-8 mb-12  py-16">
       <!-- Left Side - Description -->
       <div class="lg:w-1/2 flex flex-col justify-center">
+        <div class="flex items-center gap-3 mb-4">
+
+<span class="text-red-600  text-sm tracking-wider">UNDERSTANDING WORDS</span>
+        </div>
         <h2 class="text-4xl lg:text-5xl font-black text-gray-900 leading-tight mb-4">
           Word Cloud & <span class="text-red-600">Frequency</span>
         </h2>
@@ -167,7 +171,7 @@
 
     <!-- Empty state (before analysis) -->
     <div v-else class="text-center py-16 bg-gray-50 rounded-2xl border border-gray-100">
-    
+
       <p class="text-gray-500 text-sm">Paste some text above and click "Analyze"</p>
       <p class="text-gray-400 text-xs mt-1">Try a sample to see how it works!</p>
     </div>

@@ -108,11 +108,3 @@
 
   </div>
 </template>
-
-<script setup>
-const emit = defineEmits(['completed'])
-
-function sendToNext() {
-  emit('completed')
-}
-</script>

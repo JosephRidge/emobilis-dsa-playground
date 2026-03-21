@@ -61,7 +61,50 @@ import Message from './components/MessageTitle.vue'
 
   <main class="container mx-auto px-4 py-8">
     <RouterView />
-  </main>
+  </main><!-- Footer -->
+<footer class="border-  bg-gray-900 mt-16 pt-8 pb-6">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+
+      <!-- Left Side - Copyright -->
+      <div class="text-center md:text-left">
+        <p class="text-sm text-gray-500">
+          © {{ new Date().getFullYear() }} <span class="font-semibold text-gray-500">Joseph Ridge</span>. All rights reserved.
+        </p>
+        <p class="text-xs text-gray-400 mt-1">
+          Built with ❤️ for curious minds at Emobilis
+        </p>
+      </div>
+
+      <!-- Middle - Built With -->
+      <div class="flex items-center gap-2">
+        <span class="text-xs text-gray-400">Made with</span>
+        <span class="text-red-500">❤️</span>
+        <span class="text-xs text-gray-400">using</span>
+        <div class="flex gap-1">
+          <span class="text-xs px-2 py-0.5 bg-gray-100 rounded-full text-gray-900">Vue</span>
+          <span class="text-xs px-2 py-0.5 bg-gray-100 rounded-full text-gray-900">Tailwind</span>
+          <!-- <span class="text-xs px-2 py-0.5 bg-gray-100 rounded-full text-gray-600">ML</span> -->
+        </div>
+      </div>
+
+      <!-- Right Side - Links -->
+      <!-- <div class="flex gap-4">
+        <a href="#" class="text-xs text-gray-400 hover:text-red-500 transition-colors">About</a>
+        <a href="#" class="text-xs text-gray-400 hover:text-red-500 transition-colors">Demos</a>
+        <a href="#" class="text-xs text-gray-400 hover:text-red-500 transition-colors">Contact</a>
+      </div> -->
+
+    </div>
+
+    <!-- Additional Credit Line -->
+    <div class="text-center mt-4 pt-4 border-t border-gray-100">
+      <p class="text-xs text-gray-400">
+        Machine Learning demos for the next generation of data scientists
+      </p>
+    </div>
+  </div>
+</footer>
 </template>
 
 <style scoped>
