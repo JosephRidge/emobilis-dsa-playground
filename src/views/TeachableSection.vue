@@ -1,64 +1,118 @@
 <template>
-  <div class="section-card">
-    <!-- Header -->
-    <p class="section-number">Step 01</p>
-    <h2 class="section-title">🤖 Teachable Machine</h2>
-    <p class="section-desc">
-      Train a machine learning model using your own images, sounds or poses —
-      no code needed. This shows how AI learns from <strong class="text-white">examples</strong>,
-      not rules someone wrote.
-    </p>
+  <div class="max-w-6xl mx-auto px-4 py-8">
+    <!-- Two Column Layout -->
+    <div class="flex flex-col lg:flex-row gap-8 mb-12 py-16">
+      <!-- Left Side - Description -->
+      <div class="lg:w-1/2 flex flex-col justify-center">
+        <div class="flex items-center gap-3 mb-4">
 
-    <!-- How it works -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-5">
-      <div v-for="step in howItWorks" :key="step.label"
-        class="bg-brand-panel2 rounded-xl p-4 text-center border border-white/5">
-        <div class="text-2xl mb-2">{{ step.icon }}</div>
-        <div class="font-mono text-xs text-brand-ai uppercase tracking-wider mb-1">{{ step.label }}</div>
-        <div class="text-brand-muted text-xs leading-relaxed">{{ step.desc }}</div>
+          <span class="text-red-600  text-sm tracking-wider">TEACHABLE MACHINE</span>
+        </div>
+
+        <h2 class="text-4xl lg:text-5xl font-black text-gray-900 leading-tight mb-4">
+          Teachable <span class="text-red-600">Machine</span>
+        </h2>
+
+        <p class="text-xl text-gray-600 leading-relaxed mb-6">
+          Train an AI with your camera/ files — no code required!
+        </p>
+
+        <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded-r-xl mb-6">
+          <p class="text-gray-700">
+            <strong class="text-red-600">Teach by example:</strong> Show the AI what you want it to recognize. The more examples you give, the smarter it gets. This is how real computer vision works!
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Right Side - Interactive Area -->
+      <div class="lg:w-1/2 rounded-2xl shadow-xl/20 border border-gray-200 bg-gray-50 p-6">
+        <div class="text-center mb-4">
+          <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-red-100 flex items-center justify-center">
+            <span class="text-3xl"></span>
+          </div>
+          <h3 class="text-xl font-bold text-gray-800">Try Teachable Machine</h3>
+          <p class="text-sm text-gray-500 mt-1">Train an AI to recognize your poses, sounds, or images</p>
+        </div>
+
+        <!-- Main CTA Button -->
+        <a
+          href="https://teachablemachine.withgoogle.com/train/image"
+          target="_blank"
+          class="block text-center px-6 py-4 bg-gradient-to-r from-red-600 to-red-700 text-white rounded-full font-bold hover:from-red-700 hover:to-red-800 transition-all shadow-md hover:shadow-lg mb-6"
+        >
+          Launch Teachable Machine →
+        </a>
+
+        <div class="border-t border-gray-200 my-6"></div>
+
+
+
+        <!-- Info Box -->
+        <div class="mt-6 p-3 bg-amber-50 rounded-lg border border-amber-200">
+          <div class="flex gap-2">
+            <span class="text-amber-600"></span>
+            <p class="text-xs text-amber-800">
+              <strong class="font-medium">Pro Tip:</strong> Use your webcam! Teach the AI different poses or objects. The more examples you give, the better it gets.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- CTA -->
-    <div class="flex flex-wrap gap-3 items-center">
-      <a
-        href="https://teachablemachine.withgoogle.com/train/image"
-        target="_blank"
-        class="pill-btn bg-brand-ai text-brand-bg hover:brightness-110 inline-flex items-center gap-2"
-        @click="$emit('completed')"
-      >
-        🚀 Open Teachable Machine
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-        </svg>
-      </a>
-      <button
-        class="pill-btn border border-white/15 text-brand-muted hover:text-white hover:border-white/30"
-        @click="showTip = !showTip"
-      >
-        💡 Teaching tip
-      </button>
+
+    <!-- Why This Matters Section -->
+    <div class="bg-gradient-to-r from-red-50 to-orange-50 rounded-2xl p-6 border border-red-100">
+      <div class="flex flex-col md:flex-row gap-6 items-center">
+        <div class="flex-shrink-0">
+          <div class="w-20 h-20 rounded-full bg-red-200 flex items-center justify-center">
+
+          </div>
+        </div>
+        <div>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">Why This Matters</h3>
+          <p class="text-gray-700 mb-2">
+            Teachable Machine shows you that <strong class="text-red-600">AI is not magic</strong> it is pattern recognition.
+            Just like you learned to recognize cats, dogs, or faces by seeing examples, AI learns the same way!
+          </p>
+          <p class="text-sm text-gray-600">
+            This is the same technology used in self-driving cars, medical imaging, and your phone's face unlock.
+            You're now training AI just like the pros do!
+          </p>
+        </div>
+
+      </div>
     </div>
 
-    <!-- Teaching tip -->
-    <div v-if="showTip" class="teach-box mt-4">
-      <strong class="text-brand-ai">Demo script:</strong> Ask students to train two classes —
-      e.g. <em>"thumbs up"</em> vs <em>"thumbs down"</em>. Then ask:
-      <em>"what happens if you only show 2 photos per class? What about 20?"</em>
-      This naturally introduces <strong class="text-white">training data size</strong> and
-      <strong class="text-white">model confidence</strong> — the same concepts we explore next.
+    <!-- Google Credit Section -->
+    <div class="bg-gray-50 rounded-2xl p-5 border border-gray-200 my-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <img src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png" alt="Google" class="h-8">
+           <div class="flex items-center gap-2">
+            <span class="font-medium text-gray-700">Teachable Machine</span>
+          </div>
+        </div>
+        <div class="text-center sm:text-right">
+          <p class="text-xs text-gray-500">
+            Teachable Machine is a project by
+            <a href="https://google.com" target="_blank" rel="noopener noreferrer" class="text-red-600 hover:underline">Google</a>
+
+          </p>
+          <p class="text-xs text-gray-400 mt-1">
+            Used with appreciation for educational purposes
+          </p>
+        </div>
+      </div>
     </div>
+
   </div>
 </template>
 
 <script setup>
-import { ref } from 'vue'
-defineEmits(['completed'])
+const emit = defineEmits(['completed'])
 
-const showTip = ref(false)
-const howItWorks = [
-  { icon: '📸', label: '1. Collect', desc: 'Show the camera examples of each category you want to recognise.' },
-  { icon: '🧠', label: '2. Train',  desc: 'The model learns patterns from your examples — no code needed.' },
-  { icon: '🎯', label: '3. Predict', desc: 'Point the camera at something new — see the confidence % live.' },
-]
+function sendToNext() {
+  emit('completed')
+}
 </script>
