@@ -1,17 +1,40 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '../views/HomeView.vue'
 import TeachableSection from '@/views/TeachableSection.vue'
 import WordCloudSection from '@/views/WordCloudSection.vue'
 import FruitRival from '@/views/FruitRival.vue'
 import DataScienceTheory from '@/views/DataScienceTheory.vue'
+import BasicsView from '@/views/BasicsView.vue'
+import PythonStatsLesson from '@/views/PythonStatsLesson.vue'
+import VisualizeVariationLesson from '@/views/VisualizeVariationLesson.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
+  // Jump to #section links smoothly; start new pages at the top
+  scrollBehavior(to) {
+    if (to.hash) return { el: to.hash, behavior: 'smooth' }
+    return { top: 0 }
+  },
   routes: [
     {
       path: '/',
       name: 'data-science-theory',
       component: DataScienceTheory,
+    },
+    // Basics hub + its lessons
+    {
+      path: '/basics',
+      name: 'basics',
+      component: BasicsView,
+    },
+    {
+      path: '/basics/python-stats',
+      name: 'basics-python-stats',
+      component: PythonStatsLesson,
+    },
+    {
+      path: '/basics/visualize-variation',
+      name: 'basics-visualize-variation',
+      component: VisualizeVariationLesson,
     },
     {
       path: '/fruit-rival',
