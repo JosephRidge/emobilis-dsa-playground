@@ -179,19 +179,55 @@
 
     <!-- Part 2A -->
     <section id="statistics" class="py-10 border-t border-gray-200">
-      <span class="text-red-600 text-sm tracking-wider">LESSON · 15 MIN</span>
+      <span class="text-red-600 text-sm tracking-wider">LESSON · 22 MIN</span>
       <h3 class="text-3xl font-black text-gray-900 my-3">
         What is <span class="text-red-600">statistics?</span>
       </h3>
       <p class="text-xl text-gray-700 mb-6">
-        Statistics is the science of collecting, organising, summarising and interpreting data so
-        we can make decisions.
+        Statistics is the science of collecting, organising, presenting, analysing and interpreting
+        data so we can make decisions.
       </p>
 
       <div class="grid md:grid-cols-2 gap-4 mb-8">
         <div v-for="e in everyday" :key="e.who" class="rounded-xl border border-gray-200 p-4">
           <p class="font-bold text-gray-800">{{ e.who }}</p>
           <p class="text-gray-600 text-sm">{{ e.what }}</p>
+        </div>
+      </div>
+
+      <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded-r-xl mb-8">
+        <p class="text-gray-700">
+          <strong class="text-red-600">Data</strong> are raw facts and figures, such as
+          "100, 80, 120". When we organise them and give them meaning ("the typical fare is
+          KSh 100"), they become <strong class="text-red-600">information</strong>.
+        </p>
+      </div>
+
+      <h4 class="text-xl font-bold text-gray-800 mb-3">The statistics cycle</h4>
+      <p class="text-gray-700 mb-4">Every statistics project goes through the same five steps.</p>
+      <div class="max-w-2xl mx-auto mb-3">
+        <img src="/lessons/diagrams/l1_cycle.png" alt="The statistics cycle: collection, organisation, presentation, analysis, interpretation, then back to collection" class="w-full rounded-xl border border-gray-200 bg-white " />
+      </div>
+      <p class="text-sm text-gray-500 mb-8">
+        Interpretation often raises new questions, which send us back to step 1. That is why it is
+        called a cycle.
+      </p>
+
+      <h4 class="text-xl font-bold text-gray-800 mb-3">Where data comes from</h4>
+      <div class="grid md:grid-cols-2 gap-4 mb-8">
+        <div class="rounded-2xl border border-gray-200 bg-gray-50 p-5">
+          <p class="text-lg font-black text-red-600">Primary data</p>
+          <p class="text-gray-700 text-sm">
+            You collect it yourself, for your own question. Example: a survey you run with
+            matatu passengers at Kencom. It fits your question exactly, but it is costly and slow.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-gray-200 bg-gray-50 p-5">
+          <p class="text-lg font-black text-red-600">Secondary data</p>
+          <p class="text-gray-700 text-sm">
+            Someone else collected it, for another purpose. Example: KNBS census tables. It is
+            cheap and fast, but it may not match your question exactly.
+          </p>
         </div>
       </div>
 
@@ -215,18 +251,39 @@
         </table>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-4">
-        <div class="rounded-2xl bg-red-600 text-white p-5">
-          <p class="text-xs tracking-wider opacity-80">TODAY'S FOCUS</p>
-          <p class="text-xl font-bold">Descriptive statistics</p>
-          <p class="opacity-90">Describes data we already have: "The average fare our class paid today was KSh 110."</p>
-        </div>
-        <div class="rounded-2xl bg-gray-900 text-white p-5">
-          <p class="text-xs tracking-wider opacity-80">LATER</p>
-          <p class="text-xl font-bold">Inferential statistics</p>
-          <p class="opacity-90">Uses a sample to guess about the whole population: "Based on 200 passengers, most Nairobi commuters pay about KSh 100."</p>
-        </div>
+      <img src="/lessons/diagrams/l1_population_sample.png" alt="A population circle of grey dots with ten orange dots picked out into a smaller sample circle" class="w-full rounded-xl border border-gray-200 bg-white mb-8" />
+
+      <h4 class="text-xl font-bold text-gray-800 mb-3">Getting a fair sample</h4>
+      <p class="text-gray-700 mb-3">
+        A sample is only useful if it looks like the population. Sampling methods help us avoid
+        <strong>bias</strong> (a sample that leans one way).
+      </p>
+      <div class="overflow-x-auto rounded-xl border border-gray-200 mb-8">
+        <table class="w-full text-sm">
+          <thead class="bg-gray-100 text-gray-700">
+            <tr>
+              <th class="text-left p-3">Method</th>
+              <th class="text-left p-3">How it works</th>
+              <th class="text-left p-3">Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="m in sampling" :key="m.name" class="border-t border-gray-200">
+              <td class="p-3 font-bold text-gray-900">{{ m.name }}</td>
+              <td class="p-3 text-gray-700">{{ m.how }}</td>
+              <td class="p-3 text-gray-700">{{ m.example }}</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
+
+      <h4 class="text-xl font-bold text-gray-800 mb-3">Types of statistics</h4>
+      <img src="/lessons/diagrams/l1_types_of_stats.png" alt="Descriptive statistics, then probability, then inferential statistics" class="w-full rounded-xl border border-gray-200 bg-white mb-4" />
+      <ul class="list-disc pl-6 space-y-1 text-gray-700">
+        <li><strong>Descriptive</strong> (today): "The typical fare our class paid today was KSh 100."</li>
+        <li><strong>Probability</strong>: experimental probability P(E) = number of times it happened ÷ number of trials.</li>
+        <li><strong>Inferential</strong>: "We surveyed 300 passengers at Kencom, so most Nairobi commuters probably pay about KSh 100."</li>
+      </ul>
     </section>
 
     <!-- Types of data -->
@@ -239,24 +296,7 @@
         Before we summarise data, we need to know what kind it is. The type decides which summary
         numbers make sense.
       </p>
-      <div class="grid md:grid-cols-2 gap-4 mb-6">
-        <div class="rounded-2xl border border-gray-200 bg-gray-50 p-5">
-          <p class="text-xl font-black text-red-600">Numerical</p>
-          <p class="text-gray-700 text-sm mb-3">Numbers you can do maths on.</p>
-          <p class="font-bold text-gray-800">Discrete</p>
-          <p class="text-sm text-gray-600 mb-2">Counted in whole steps: number of siblings, boda rides per day, matatus at a stage.</p>
-          <p class="font-bold text-gray-800">Continuous</p>
-          <p class="text-sm text-gray-600">Measured, can take any value in a range: height, weight in kg, rainfall in mm.</p>
-        </div>
-        <div class="rounded-2xl border border-gray-200 bg-gray-50 p-5">
-          <p class="text-xl font-black text-red-600">Categorical</p>
-          <p class="text-gray-700 text-sm mb-3">Labels or groups.</p>
-          <p class="font-bold text-gray-800">Nominal</p>
-          <p class="text-sm text-gray-600 mb-2">No natural order: county, phone network, favourite football club.</p>
-          <p class="font-bold text-gray-800">Ordinal</p>
-          <p class="text-sm text-gray-600">Has an order: KCSE grade A to E, Form 1 to Form 4, a 1 to 5 star rating.</p>
-        </div>
-      </div>
+      <img src="/lessons/diagrams/l1_data_types.png" alt="Types of data tree: qualitative splits into nominal and ordinal; quantitative splits into discrete and continuous" class="w-full rounded-xl border border-gray-200 bg-white mb-6" />
       <div class="overflow-x-auto rounded-xl border border-gray-200 mb-6">
         <table class="w-full text-sm">
           <thead class="bg-gray-100 text-gray-700">
@@ -282,11 +322,11 @@
 
     <!-- Part 2B -->
     <section id="mct" class="py-10 border-t border-gray-200">
-      <span class="text-red-600 text-sm tracking-wider">LESSON · 50 MIN</span>
+      <span class="text-red-600 text-sm tracking-wider">LESSON · 43 MIN</span>
       <h3 class="text-3xl font-black text-gray-900 my-3">
         Measures of <span class="text-red-600">central tendency</span>
       </h3>
-      <p class="text-xs text-red-600 font-semibold tracking-wider">28 MIN</p>
+      <p class="text-xs text-red-600 font-semibold tracking-wider">21 MIN</p>
       <p class="text-gray-700 mb-6">
         One number that represents the <strong>typical</strong> value of a dataset. Running
         dataset: five matatu fares (KSh) <strong>100, 80, 120, 100, 150</strong>.
@@ -420,9 +460,9 @@ const agenda = [
   { id: 'venv', time: '0:00–0:10 · Python', title: 'Set up a venv & run app.py' },
   { id: 'variables', time: '0:10–0:20 · Python', title: 'Variables + practice question' },
   { id: 'transition', time: '0:20–0:25', title: 'From variables to data' },
-  { id: 'statistics', time: '0:25–0:40', title: 'What is statistics?' },
-  { id: 'types', time: '0:40–0:50', title: 'Types of data' },
-  { id: 'mct', time: '0:50–1:18', title: 'Mean, median & mode' },
+  { id: 'statistics', time: '0:25–0:47', title: 'What is statistics? Cycle, sampling, probability' },
+  { id: 'types', time: '0:47–0:57', title: 'Types of data' },
+  { id: 'mct', time: '0:57–1:18', title: 'Mean, median & mode' },
   { id: 'outlier', time: '1:18–1:30', title: 'Which one? The outlier test' },
   { id: 'mct-python', time: '1:30–1:40', title: 'Mean, median, mode in Python' },
   { id: 'activity', time: '1:40–1:48', title: 'Class activity' },
@@ -529,12 +569,18 @@ const everyday = [
   { who: 'Football coach', what: 'Checks which player scores most per match before picking the team.' },
 ]
 
+const sampling = [
+  { name: 'Simple random', how: 'Everyone has an equal chance of being picked', example: 'Draw 50 names from the full class list' },
+  { name: 'Stratified', how: 'Split the population into groups, then sample randomly from each', example: 'Pick 20 students from each of the 5 courses' },
+  { name: 'Cluster', how: 'Pick a few whole groups at random and survey everyone in them', example: 'Choose 3 schools and survey every student there' },
+  { name: 'Systematic', how: 'Pick every k-th item from a list', example: 'Every 10th customer through the door' },
+]
+
 const keywords = [
-  { word: 'Data', meaning: 'Facts or values we collect', example: 'Fares paid this week' },
-  { word: 'Population', meaning: 'Everyone/everything we care about', example: 'All matatu passengers in Nairobi' },
-  { word: 'Sample', meaning: 'The smaller group we actually measure', example: '200 passengers asked at Kencom' },
-  { word: 'Numerical data', meaning: 'Numbers you can do maths on', example: 'Age, price, rainfall in mm' },
-  { word: 'Categorical data', meaning: 'Labels or groups', example: 'Phone network, county, shoe brand' },
+  { word: 'Population', meaning: 'The whole group we want to study', example: 'Everyone living in Kenya' },
+  { word: 'Census', meaning: 'Collecting data from the entire population', example: 'The 2019 Kenya Population and Housing Census' },
+  { word: 'Sample', meaning: 'A smaller part of the population that we actually measure', example: '300 passengers asked at Kencom' },
+  { word: 'Bias', meaning: 'When a sample leans one way and does not represent the population', example: 'Asking only first-class passengers about fares' },
 ]
 
 const measures = [
