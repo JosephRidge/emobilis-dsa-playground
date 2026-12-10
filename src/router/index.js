@@ -6,6 +6,8 @@ import DataScienceTheory from '@/views/DataScienceTheory.vue'
 import BasicsView from '@/views/BasicsView.vue'
 import PythonStatsLesson from '@/views/PythonStatsLesson.vue'
 import VisualizeVariationLesson from '@/views/VisualizeVariationLesson.vue'
+import VisualizationLesson from '@/views/VisualizationLesson.vue'
+import RealDataLesson from '@/views/RealDataLesson.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -35,6 +37,16 @@ const router = createRouter({
       path: '/basics/visualize-variation',
       name: 'basics-visualize-variation',
       component: VisualizeVariationLesson,
+    },
+    {
+      path: '/basics/real-data',
+      name: 'basics-real-data',
+      component: RealDataLesson,
+    },
+    {
+      path: '/basics/visualization',
+      name: 'basics-visualization',
+      component: VisualizationLesson,
     },
     {
       path: '/fruit-rival',

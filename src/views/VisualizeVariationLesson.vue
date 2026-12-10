@@ -143,23 +143,7 @@
       </div>
 
       <h4 class="text-xl font-bold text-gray-800 mt-8 mb-3">The skew rule (memorise this)</h4>
-      <div class="grid md:grid-cols-3 gap-3">
-        <div class="rounded-xl bg-gray-900 text-white p-4">
-          <p class="font-bold text-red-400">Symmetric</p>
-          <p class="text-sm">mean ≈ median ≈ mode</p>
-          <p class="text-xs text-gray-400 mt-1">Heights, most exam marks</p>
-        </div>
-        <div class="rounded-xl bg-gray-900 text-white p-4">
-          <p class="font-bold text-red-400">Right-skewed (long tail right)</p>
-          <p class="text-sm">mode &lt; median &lt; mean</p>
-          <p class="text-xs text-gray-400 mt-1">Salaries, rent, M-Pesa transaction sizes</p>
-        </div>
-        <div class="rounded-xl bg-gray-900 text-white p-4">
-          <p class="font-bold text-red-400">Left-skewed (long tail left)</p>
-          <p class="text-sm">mean &lt; median &lt; mode</p>
-          <p class="text-xs text-gray-400 mt-1">Marks on an easy quiz</p>
-        </div>
-      </div>
+      <img src="/lessons/diagrams/l2_skew.png" alt="Three curves: symmetric with mean, median and mode together; right-skewed with the mean pulled right; left-skewed with the mean pulled left" class="w-full rounded-xl border border-gray-200 bg-white " />
       <p class="text-gray-600 mt-3 text-sm">The mean always gets dragged towards the tail. The median stays put.</p>
 
       <h4 class="text-xl font-bold text-gray-800 mt-8 mb-2">Draw it in Python (matplotlib)</h4>
@@ -217,6 +201,10 @@
           <p class="font-mono text-sm bg-white rounded-lg p-3 border border-gray-200 whitespace-pre-line">{{ m.work }}</p>
           <p class="text-sm text-gray-600 mt-2"><strong>Good:</strong> {{ m.good }} <strong class="ml-2">Watch out:</strong> {{ m.bad }}</p>
         </div>
+      </div>
+
+      <div class="max-w-3xl mx-auto mt-6">
+        <img src="/lessons/diagrams/l2_boxplot.png" alt="Box plot of matatu fares showing min 80, Q1 and median 100, Q3 120, max 150, IQR 20 and range 70" class="w-full rounded-xl border border-gray-200 bg-white " />
       </div>
 
       <div class="bg-gray-50 rounded-2xl p-5 border border-gray-200 mt-6">
