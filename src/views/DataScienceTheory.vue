@@ -1,9 +1,9 @@
 <template>
   <div class="max-w-6xl mx-auto px-4 py-8">
     <!-- WHAT Section - Two Column Layout -->
-    <div class="flex flex-col lg:flex-row gap-8 mb-12 py-16">
+    <div class="flex flex-col lg:flex-row items-center gap-8 mb-12 py-12">
       <!-- Left Side - What is Data Science -->
-      <div class="flex flex-col justify-center">
+      <div class="lg:w-1/2 flex flex-col justify-center">
         <div class="flex items-center gap-3 mb-4">
           <span class="text-red-600 text-sm tracking-wider">WHAT IS DATA SCIENCE?</span>
         </div>
@@ -23,8 +23,50 @@
             pattern, and made a decision.
           </p>
         </div>
+        <div class="flex flex-wrap gap-3">
+          <RouterLink to="/basics" class="px-6 py-3 rounded-full font-bold bg-red-600 text-white hover:bg-red-700 shadow-md">
+            Start the Basics
+          </RouterLink>
+          <a href="#explore" class="px-6 py-3 rounded-full font-bold bg-gray-100 text-gray-800 hover:bg-gray-200">
+            Explore the playground
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Side - illustration -->
+      <div class="lg:w-1/2">
+        <img
+          src="/illustrations/hero.svg"
+          alt="A learner with a laptop under a baobab tree whose branches become a data network, beside a bar chart"
+          class="w-full h-auto"
+        />
       </div>
     </div>
+
+    <!-- EXPLORE - illustrated cover cards -->
+    <section id="explore" class="mb-16 scroll-mt-4">
+      <div class="flex flex-wrap items-end justify-between gap-2 border-b border-gray-200 pb-3 mb-8">
+        <div>
+          <span class="text-red-600 text-sm tracking-wider">EXPLORE THE PLAYGROUND</span>
+          <h2 class="text-3xl lg:text-4xl font-black text-gray-900 leading-tight mt-1">
+            Lessons and <span class="text-red-600">demos</span>
+          </h2>
+        </div>
+        <RouterLink to="/basics" class="text-sm font-semibold text-red-600 hover:underline">All Basics lessons</RouterLink>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
+        <CoverCard
+          v-for="c in cards"
+          :key="c.to"
+          :to="c.to"
+          :img="c.img"
+          :alt="c.alt"
+          :label="c.label"
+          :meta="c.meta"
+          :title="c.title"
+        />
+      </div>
+    </section>
     <div>
       <!-- process -->
       <div class="flex items-center gap-3 mb-4">
@@ -130,7 +172,26 @@
 </template>
 
 <script setup>
+import { RouterLink } from 'vue-router'
+import CoverCard from '@/components/CoverCard.vue'
+import { basicsLessons } from '@/content/basicsLessons'
+
 const emit = defineEmits(['start'])
+
+const cards = [
+  ...basicsLessons.map((l) => ({
+    to: l.to,
+    img: l.cover,
+    alt: `Illustration for Basics Lesson ${l.number}`,
+    label: 'Basics',
+    meta: `Lesson ${l.number}`,
+    title: l.title,
+  })),
+  { to: '/fruit-rival', img: '/illustrations/fruit.svg', alt: 'Two fruits separated by a dashed decision line', label: 'Demo', meta: 'Classification', title: 'FruitRival: teach a model to tell fruits apart' },
+  { to: '/teachable-ml', img: '/illustrations/teachable.svg', alt: 'A camera feeding a small neural network', label: 'Demo', meta: 'Image recognition', title: 'Teachable Machine: train a model with your camera' },
+  { to: '/word-cloud', img: '/illustrations/wordcloud.svg', alt: 'A cloud of data science words of different sizes', label: 'Demo', meta: 'Text analysis', title: 'Word Cloud: find the most common words in text' },
+  { to: '/about', img: '/illustrations/chat.svg', alt: 'Two chat bubbles, one white and one red', label: 'Demo', meta: 'Language models', title: 'Chat with AI: see how a language model answers' },
+]
 
 function startDemos() {
   emit('start')

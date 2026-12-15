@@ -5,6 +5,8 @@
       <span class="mx-2">/</span>
       <span class="text-gray-800 font-medium">Lesson 2</span>
     </nav>
+    <XpBar :lesson="2" />
+    <ToastStack />
 
     <!-- Hero -->
     <section class="py-12">
@@ -28,6 +30,7 @@
           <p class="font-bold text-gray-800">{{ s.title }}</p>
         </a>
       </div>
+      <OutcomeList :lesson="2" />
     </section>
 
     <!-- Python segment -->
@@ -71,11 +74,19 @@
           them in a list. Using only built-in functions, print the hottest day, the coldest day,
           the difference between them, and the average temperature rounded to 2 decimal places.
         </p>
-        <button class="mt-3 text-sm text-red-600 font-semibold" @click="showPyAnswer = !showPyAnswer">
-          {{ showPyAnswer ? 'Hide answer' : 'Show answer' }}
-        </button>
-        <CodeBlock v-if="showPyAnswer" :code="practiceAnswer" label="answer.py" />
       </div>
+      <div class="mt-10 mb-4">
+        <p class="text-xs text-red-600 font-semibold tracking-wider">PYTHON · EARN XP</p>
+        <h4 class="text-xl font-bold text-gray-800">Check yourself</h4>
+      </div>
+      <QuizCheck id="l2-py-len" />
+      <QuizCheck id="l2-py-avg" />
+      <QuizCheck id="l2-py-range" />
+      <QuizCheck id="l2-py-avgtemp" />
+      <button class="text-sm text-red-600 font-semibold" @click="showPyAnswer = !showPyAnswer">
+        {{ showPyAnswer ? 'Hide the full practice code' : 'Show the full practice code' }}
+      </button>
+      <CodeBlock v-if="showPyAnswer" :code="practiceAnswer" label="answer.py" />
     </section>
 
     <!-- Recap -->
@@ -145,6 +156,21 @@
       <h4 class="text-xl font-bold text-gray-800 mt-8 mb-3">The skew rule (memorise this)</h4>
       <img src="/lessons/diagrams/l2_skew.png" alt="Three curves: symmetric with mean, median and mode together; right-skewed with the mean pulled right; left-skewed with the mean pulled left" class="w-full rounded-xl border border-gray-200 bg-white " />
       <p class="text-gray-600 mt-3 text-sm">The mean always gets dragged towards the tail. The median stays put.</p>
+
+      <div class="mt-10 mb-4">
+        <p class="text-xs text-red-600 font-semibold tracking-wider">GAMES · EARN XP</p>
+        <h4 class="text-xl font-bold text-gray-800">Play: train your eye</h4>
+      </div>
+      <div class="space-y-6">
+        <GuessTheMean />
+        <SkewSpotter />
+      </div>
+      <div class="mt-10 mb-4">
+        <p class="text-xs text-red-600 font-semibold tracking-wider">EARN XP</p>
+        <h4 class="text-xl font-bold text-gray-800">Check yourself</h4>
+      </div>
+      <QuizCheck id="l2-viz-salary" />
+      <QuizCheck id="l2-viz-rule" />
 
       <h4 class="text-xl font-bold text-gray-800 mt-8 mb-2">Draw it in Python (matplotlib)</h4>
       <p class="text-gray-600">Inside your activated venv, install once: <code class="bg-gray-100 px-1 rounded">pip install matplotlib</code></p>
@@ -250,6 +276,16 @@
 
       <h4 class="text-xl font-bold text-gray-800 mt-8 mb-2">Do it in Python</h4>
       <CodeBlock :code="variationCode" label="variation.py" />
+
+      <div class="mt-10 mb-4">
+        <p class="text-xs text-red-600 font-semibold tracking-wider">EARN XP</p>
+        <h4 class="text-xl font-bold text-gray-800">Check yourself</h4>
+      </div>
+      <QuizCheck id="l2-var-range" />
+      <QuizCheck id="l2-var-iqr" />
+      <QuizCheck id="l2-var-sd" />
+      <QuizCheck id="l2-var-why" />
+      <QuizCheck id="l2-var-robust" />
     </section>
 
     <!-- Importance & use cases -->
@@ -270,6 +306,9 @@
         </div>
       </div>
       <p class="text-xs text-gray-500 mt-3">Numbers in these examples are made up for teaching.</p>
+      <div class="mt-6">
+        <QuizCheck id="l2-use-route" />
+      </div>
     </section>
 
     <!-- Class activity -->
@@ -285,39 +324,18 @@
         <div class="rounded-xl bg-gray-50 border border-gray-200 p-4">Rider A: 1000, 1100, 950, 1050, 1000, 1000, 900</div>
         <div class="rounded-xl bg-gray-50 border border-gray-200 p-4">Rider B: 400, 2000, 600, 1800, 500, 1500, 200</div>
       </div>
-      <button class="text-sm text-red-600 font-semibold" @click="showActivity = !showActivity">
-        {{ showActivity ? 'Hide answers' : 'Show answers' }}
-      </button>
-      <div v-if="showActivity" class="mt-3 space-y-3">
-        <div class="overflow-x-auto rounded-xl border border-gray-200">
-          <table class="w-full text-sm">
-            <thead class="bg-gray-100 text-gray-700">
-              <tr><th class="text-left p-3">Rider</th><th class="text-left p-3">Mean</th><th class="text-left p-3">Range</th><th class="text-left p-3">SD (sample)</th></tr>
-            </thead>
-            <tbody>
-              <tr class="border-t border-gray-200"><td class="p-3 font-bold">A</td><td class="p-3">KSh 1,000</td><td class="p-3">KSh 200</td><td class="p-3">≈ KSh 64.55</td></tr>
-              <tr class="border-t border-gray-200"><td class="p-3 font-bold">B</td><td class="p-3">KSh 1,000</td><td class="p-3">KSh 1,800</td><td class="p-3">≈ KSh 741.62</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="text-gray-700 text-sm">
-          Both earn KSh 7,000 a week, an average of KSh 1,000 a day. Rider A is far more
-          predictable: his SD is about 11 times smaller. Rider B could struggle to pay daily bills
-          on a KSh 200 day, even though his average is the same.
-        </p>
-      </div>
+      <QuizCheck id="l2-act-mean" />
+      <QuizCheck id="l2-act-sda" />
+      <QuizCheck id="l2-act-sdb" />
+      <QuizCheck id="l2-act-who" />
     </section>
 
     <!-- Wrap-up -->
     <section id="wrap" class="py-10 border-t border-gray-200">
       <span class="text-red-600 text-sm tracking-wider">WRAP-UP · 2 MIN</span>
       <h3 class="text-3xl font-black text-gray-900 my-3">Exit <span class="text-red-600">questions</span></h3>
-      <div class="space-y-3">
-        <details v-for="q in exitQs" :key="q.q" class="rounded-xl border border-gray-200 p-4 bg-white">
-          <summary class="font-semibold text-gray-800 cursor-pointer">{{ q.q }}</summary>
-          <p class="text-gray-600 mt-2">{{ q.a }}</p>
-        </details>
-      </div>
+      <QuizCheck id="l2-exit-shop" />
+      <QuizCheck id="l2-exit-report" />
       <div class="bg-gray-50 rounded-2xl p-5 border border-gray-200 mt-6">
         <p class="font-bold text-gray-800">Homework</p>
         <p class="text-gray-700">
@@ -345,6 +363,12 @@ import { computed, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import CodeBlock from '@/components/CodeBlock.vue'
 import DotPlot from '@/components/DotPlot.vue'
+import QuizCheck from '@/components/game/QuizCheck.vue'
+import XpBar from '@/components/game/XpBar.vue'
+import ToastStack from '@/components/game/ToastStack.vue'
+import OutcomeList from '@/components/game/OutcomeList.vue'
+import GuessTheMean from '@/components/game/GuessTheMean.vue'
+import SkewSpotter from '@/components/game/SkewSpotter.vue'
 import { describe, fmt, parseNumbers } from '@/utils/stats'
 
 const agenda = [
@@ -379,7 +403,6 @@ const presets = {
   },
 }
 const showPyAnswer = ref(false)
-const showActivity = ref(false)
 
 const builtins = [
   { fn: 'len(marks)', does: 'How many values', result: '5' },
@@ -555,9 +578,4 @@ plt.show()
 # import pandas as pd
 # print(pd.Series(fares).describe())`
 
-const exitQs = [
-  { q: 'Two shops sell the same average of 50 loaves a day. Shop A\'s SD is 3, Shop B\'s is 20. Which is easier to stock for?', a: 'Shop A. Its sales are predictable; Shop B could sell 30 one day and 70 the next.' },
-  { q: 'On a dot plot, the mean sits far to the right of the median. What shape is the data?', a: 'Right-skewed: a few large values form a long tail to the right.' },
-  { q: 'Your data has a big outlier. Which pair should you report?', a: 'Median and IQR. Both ignore extreme values.' },
-]
 </script>

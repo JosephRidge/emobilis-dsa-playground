@@ -6,6 +6,10 @@
       <span class="mx-2">/</span>
       <span class="text-gray-800 font-medium">Lesson {{ lesson.number }}</span>
     </nav>
+    <template v-if="hasGame">
+      <XpBar :lesson="lesson.number" />
+      <ToastStack />
+    </template>
 
     <section class="py-12">
       <span class="text-red-600 text-sm tracking-wider">LESSON {{ lesson.number }} · {{ lesson.duration }}</span>
@@ -45,6 +49,7 @@
         </div>
         <p v-if="lesson.downloadsNote" class="text-xs text-gray-500 mt-3">{{ lesson.downloadsNote }}</p>
       </div>
+      <OutcomeList v-if="hasGame" :lesson="lesson.number" />
     </section>
 
     <section v-for="s in sections" :id="s.id" :key="s.id" class="py-10 border-t border-gray-200">
@@ -98,6 +103,12 @@
           <p v-if="isOpen(s.id, i)" class="text-gray-700 text-sm mt-2">{{ b.answer }}</p>
         </div>
 
+        <QuizCheck v-else-if="b.type === 'check'" :id="b.id" />
+
+        <div v-else-if="b.type === 'game'" class="mb-6">
+          <component :is="gameComponents[b.name]" v-bind="b.props || {}" />
+        </div>
+
         <div v-else-if="b.type === 'answerCode'" class="mb-4">
           <button class="text-sm text-red-600 font-semibold" @click="toggle(s.id, i)">
             {{ isOpen(s.id, i) ? 'Hide answer code' : 'Show answer code' }}
@@ -119,11 +130,18 @@ import { reactive } from 'vue'
 import { RouterLink } from 'vue-router'
 import CodeBlock from '@/components/CodeBlock.vue'
 import SimpleTable from '@/components/SimpleTable.vue'
+import QuizCheck from '@/components/game/QuizCheck.vue'
+import XpBar from '@/components/game/XpBar.vue'
+import ToastStack from '@/components/game/ToastStack.vue'
+import OutcomeList from '@/components/game/OutcomeList.vue'
+import { gameComponents } from '@/components/game/gameComponents'
+import { LESSONS } from '@/content/game/registry'
 
-defineProps({
+const props = defineProps({
   lesson: { type: Object, required: true },
   sections: { type: Array, required: true },
 })
+const hasGame = !!LESSONS[props.lesson.number]
 
 const open = reactive({})
 const key = (sid, i) => `${sid}-${i}`

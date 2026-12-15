@@ -1,0 +1,48 @@
+// The Basics lessons, shared by the Basics page and the home page.
+export const basicsLessons = [
+  {
+    number: 1,
+    cover: '/illustrations/lesson1.svg',
+    to: '/basics/python-stats',
+    duration: '1 HR 50 MIN',
+    title: 'Python Setup, Variables & Intro to Statistics',
+    summary: 'Python: create a venv, run app.py and learn variables. Lesson: what statistics is, types of data, and the mean, median and mode of real data.',
+    topics: ['Python: venv & variables', 'What is statistics?', 'Types of data', 'Mean · Median · Mode'],
+  },
+  {
+    number: 2,
+    cover: '/illustrations/lesson2.svg',
+    to: '/basics/visualize-variation',
+    duration: '1 HR 50 MIN',
+    title: 'Seeing the Centre, Measuring the Spread',
+    summary: 'Python: lists and built-in functions. Lesson: draw mean, median and mode on dot plots, spot skew, then range, IQR, variance and standard deviation with real-world use cases.',
+    topics: ['Python: lists & built-ins', 'Dot plots', 'Skew', 'Range · IQR', 'Variance · SD', 'Use cases'],
+  },
+  {
+    number: 3,
+    cover: '/illustrations/lesson3.svg',
+    to: '/basics/real-data',
+    duration: '1 HR 50 MIN',
+    title: 'MCTs and MoVs on Real Data',
+    summary: 'Python: pandas and CSV files. Lesson: clean the 2019 Kenya census data, then find the centre, spread and outliers of all 47 counties, and compare regions.',
+    topics: ['Python: pandas & CSV', 'Cleaning data', 'MCTs in pandas', 'IQR outliers', 'Coefficient of variation', 'groupby'],
+  },
+  {
+    number: 4,
+    cover: '/illustrations/lesson4.svg',
+    to: '/basics/visualization',
+    duration: '1 HR 50 MIN',
+    title: 'Data Visualization: Theory and Practice',
+    summary: 'Python: functions. Lesson: exploring vs explaining, planning a chart, choosing the right chart, design and colour, honest charts, and a matplotlib makeover.',
+    topics: ['Python: functions', 'Planning sheet', 'Choosing a chart', 'Design & colour', 'Telling the truth', 'Makeover'],
+  },
+  {
+    number: 5,
+    cover: '/illustrations/lesson5.svg',
+    to: '/basics/probability',
+    duration: '1 HR 50 MIN',
+    title: 'Probability: the Language of Chance',
+    summary: 'Python: random and for loops. Lesson: the 0 to 1 scale, sample spaces, calculating probability, types of events, the probability rules, and a first look at distributions.',
+    topics: ['Python: random & loops', 'Probability scale', 'Sample space', 'Coin Lab', 'Rules of probability', 'Distributions'],
+  },
+]

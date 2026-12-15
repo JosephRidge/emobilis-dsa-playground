@@ -5,6 +5,8 @@
       <span class="mx-2">/</span>
       <span class="text-gray-800 font-medium">Lesson 4</span>
     </nav>
+    <XpBar :lesson="4" />
+    <ToastStack />
 
     <!-- Hero -->
     <section class="py-12">
@@ -38,6 +40,7 @@
         You need an activated venv with
         <code class="bg-gray-100 px-1 rounded">pip install matplotlib pandas seaborn</code>
       </p>
+      <OutcomeList :lesson="4" />
     </section>
 
     <!-- Python -->
@@ -68,11 +71,19 @@
           rounded to 2 decimal places. Call it on KSh 500, 12,000 and 250,000, then once with a
           different rate. (129 is a placeholder rate for practice.)
         </p>
-        <button class="mt-3 text-sm text-red-600 font-semibold" @click="show.py = !show.py">
-          {{ show.py ? 'Hide answer' : 'Show answer' }}
-        </button>
-        <CodeBlock v-if="show.py" :code="practiceAnswer" label="answer.py" />
       </div>
+      <div class="mt-10 mb-4">
+        <p class="text-xs text-red-600 font-semibold tracking-wider">PYTHON · EARN XP</p>
+        <h4 class="text-xl font-bold text-gray-800">Check yourself</h4>
+      </div>
+      <QuizCheck id="l4-py-call" />
+      <QuizCheck id="l4-py-default" />
+      <QuizCheck id="l4-py-usd" />
+      <QuizCheck id="l4-py-none" />
+      <button class="text-sm text-red-600 font-semibold" @click="show.py = !show.py">
+        {{ show.py ? 'Hide the full practice code' : 'Show the full practice code' }}
+      </button>
+      <CodeBlock v-if="show.py" :code="practiceAnswer" label="answer.py" />
     </section>
 
     <!-- Why visualize -->
@@ -96,6 +107,13 @@
         Then reveal the plots.
       </p>
       <CodeBlock :code="anscombeCode" label="anscombe.py" />
+
+      <div class="mt-10 mb-4">
+        <p class="text-xs text-red-600 font-semibold tracking-wider">EARN XP</p>
+        <h4 class="text-xl font-bold text-gray-800">Check yourself</h4>
+      </div>
+      <QuizCheck id="l4-why-explore" />
+      <QuizCheck id="l4-why-anscombe" />
     </section>
 
     <!-- Planning -->
@@ -129,6 +147,8 @@
           non-technical committee approving a budget. 6. A projected slide: big text, thick lines.
         </p>
       </div>
+      <QuizCheck id="l4-plan-message" />
+      <QuizCheck id="l4-plan-time" />
     </section>
 
     <!-- Choosing -->
@@ -166,6 +186,11 @@
         arguments. (Made-up market shares.)
       </p>
       <img src="/lessons/pie-vs-bar.png" alt="The same market shares as a pie chart and as a sorted bar chart" class="w-full rounded-xl border border-gray-200" />
+      <div class="mt-10 mb-4">
+        <p class="text-xs text-red-600 font-semibold tracking-wider">GAME · EARN XP</p>
+        <h4 class="text-xl font-bold text-gray-800">Play: Which Chart?</h4>
+      </div>
+      <WhichChart />
     </section>
 
     <!-- How we see + design -->
@@ -220,6 +245,14 @@
         <li>Avoid relying on red versus green; about 1 in 12 men have some colour-vision deficiency. Blue and orange work better.</li>
         <li>Check: view the chart in greyscale. If the message survives, the colours work.</li>
       </ul>
+
+      <div class="mt-10 mb-4">
+        <p class="text-xs text-red-600 font-semibold tracking-wider">EARN XP</p>
+        <h4 class="text-xl font-bold text-gray-800">Check yourself</h4>
+      </div>
+      <QuizCheck id="l4-design-focus" />
+      <QuizCheck id="l4-design-diverging" />
+      <QuizCheck id="l4-design-cvd" />
     </section>
 
     <!-- Truth -->
@@ -239,6 +272,12 @@
           wrong, even if every number on it is correct.
         </p>
       </div>
+      <div class="mt-10 mb-4">
+        <p class="text-xs text-red-600 font-semibold tracking-wider">GAME · EARN XP</p>
+        <h4 class="text-xl font-bold text-gray-800">Play: Spot the Problem</h4>
+      </div>
+      <SpotTheProblem />
+      <QuizCheck id="l4-truth-map" />
     </section>
 
     <!-- Makeover + activity -->
@@ -266,13 +305,9 @@
           and an "after" with a takeaway title, grey bars with Friday to Sunday highlighted, direct
           value labels, a zero baseline, and <code>clean_chart</code>. Keep the days in order.
         </p>
-        <button class="mt-3 text-sm text-red-600 font-semibold" @click="show.act = !show.act">
-          {{ show.act ? 'Hide answer check' : 'Show answer check' }}
-        </button>
-        <p v-if="show.act" class="text-gray-700 text-sm mt-2">
-          Friday to Sunday: KSh 19,600 of KSh 35,600, about 55%. A fair title: "Friday to Sunday
-          brings in over half of weekly sales."
-        </p>
+      </div>
+      <div class="mt-4">
+        <QuizCheck id="l4-act-share" />
       </div>
     </section>
 
@@ -280,12 +315,7 @@
     <section id="wrap" class="py-10 border-t border-gray-200">
       <span class="text-red-600 text-sm tracking-wider">WRAP-UP · 2 MIN</span>
       <h3 class="text-3xl font-black text-gray-900 my-3">Exit <span class="text-red-600">questions</span></h3>
-      <div class="space-y-3">
-        <details v-for="q in exitQs" :key="q.q" class="rounded-xl border border-gray-200 p-4 bg-white">
-          <summary class="font-semibold text-gray-800 cursor-pointer">{{ q.q }}</summary>
-          <p class="text-gray-600 mt-2">{{ q.a }}</p>
-        </details>
-      </div>
+      <QuizCheck id="l4-exit-axis" />
       <div class="bg-gray-50 rounded-2xl p-5 border border-gray-200 mt-6">
         <p class="font-bold text-gray-800">Homework</p>
         <p class="text-gray-700">
@@ -317,8 +347,14 @@ import { reactive } from 'vue'
 import { RouterLink } from 'vue-router'
 import CodeBlock from '@/components/CodeBlock.vue'
 import SimpleTable from '@/components/SimpleTable.vue'
+import QuizCheck from '@/components/game/QuizCheck.vue'
+import XpBar from '@/components/game/XpBar.vue'
+import ToastStack from '@/components/game/ToastStack.vue'
+import OutcomeList from '@/components/game/OutcomeList.vue'
+import WhichChart from '@/components/game/WhichChart.vue'
+import SpotTheProblem from '@/components/game/SpotTheProblem.vue'
 
-const show = reactive({ py: false, plan: false, act: false })
+const show = reactive({ py: false, plan: false })
 
 const agenda = [
   { id: 'python', time: '0:00–0:20 · Python', title: 'Functions + practice question' },
@@ -492,9 +528,4 @@ const makeoverRows = [
   ['No units', 'KSh and thousands shown', 'Tell the truth'],
 ]
 
-const exitQs = [
-  { q: 'You want to show how monthly M-Pesa transactions changed over three years. Which chart?', a: 'A line chart, with time running left to right.' },
-  { q: 'Why is a pie chart with eight slices a poor choice?', a: 'People compare angles and areas badly; a sorted bar chart shows the ranking instantly.' },
-  { q: 'A bar chart\'s axis starts at 95. What is wrong?', a: 'Bar length no longer matches the value, so small differences look huge. Start at zero.' },
-]
 </script>

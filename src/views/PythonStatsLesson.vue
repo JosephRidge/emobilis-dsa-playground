@@ -5,6 +5,8 @@
       <span class="mx-2">/</span>
       <span class="text-gray-800 font-medium">Lesson 1</span>
     </nav>
+    <XpBar :lesson="1" />
+    <ToastStack />
 
     <!-- Hero -->
     <section class="py-12">
@@ -35,6 +37,7 @@
           is many boxes in a row; statistics is how we describe what is inside them.
         </p>
       </div>
+      <OutcomeList :lesson="1" />
     </section>
 
     <!-- Part 1A -->
@@ -154,6 +157,15 @@
       <h4 class="text-xl font-bold text-gray-800 mt-8 mb-2">From one box to a row of boxes</h4>
       <p class="text-gray-600">One box holds one value. A <strong>list</strong> is a row of boxes under one name.</p>
       <CodeBlock :code="listCode" label="app.py" />
+
+      <div class="mt-10 mb-4">
+        <p class="text-xs text-red-600 font-semibold tracking-wider">PYTHON · EARN XP</p>
+        <h4 class="text-xl font-bold text-gray-800">Check yourself</h4>
+      </div>
+      <QuizCheck id="l1-py-venv" />
+      <QuizCheck id="l1-py-type" />
+      <QuizCheck id="l1-py-name" />
+      <QuizCheck id="l1-py-weekly" />
     </section>
 
     <!-- Transition -->
@@ -284,6 +296,15 @@
         <li><strong>Probability</strong>: experimental probability P(E) = number of times it happened ÷ number of trials.</li>
         <li><strong>Inferential</strong>: "We surveyed 300 passengers at Kencom, so most Nairobi commuters probably pay about KSh 100."</li>
       </ul>
+
+      <div class="mt-10 mb-4">
+        <p class="text-xs text-red-600 font-semibold tracking-wider">STATISTICS · EARN XP</p>
+        <h4 class="text-xl font-bold text-gray-800">Check yourself</h4>
+      </div>
+      <QuizCheck id="l1-st-cycle" />
+      <QuizCheck id="l1-st-secondary" />
+      <QuizCheck id="l1-st-sampling" />
+      <QuizCheck id="l1-st-prob" />
     </section>
 
     <!-- Types of data -->
@@ -309,15 +330,8 @@
           </tbody>
         </table>
       </div>
-      <div class="bg-gray-50 rounded-2xl p-5 border border-gray-200">
-        <p class="font-bold text-gray-800 mb-2">Quick check: classify each one</p>
-        <div class="grid sm:grid-cols-2 gap-2">
-          <details v-for="d in dataQuiz" :key="d.item" class="rounded-lg bg-white border border-gray-200 p-3">
-            <summary class="cursor-pointer text-gray-800">{{ d.item }}</summary>
-            <p class="text-sm text-red-600 mt-1">{{ d.answer }}</p>
-          </details>
-        </div>
-      </div>
+      <p class="text-gray-700 mb-3">Now test yourself with a quick game.</p>
+      <DataTypeSorter />
     </section>
 
     <!-- Part 2B -->
@@ -342,14 +356,11 @@
         </div>
       </div>
 
-      <div class="bg-gray-50 rounded-2xl p-5 border border-gray-200 mb-8">
-        <p class="font-bold text-gray-800 mb-2">Your turn (work it out on paper first)</p>
-        <div class="grid md:grid-cols-3 gap-2">
-          <details v-for="c in mctChecks" :key="c.q" class="rounded-lg bg-white border border-gray-200 p-3">
-            <summary class="cursor-pointer text-gray-800 text-sm">{{ c.q }}</summary>
-            <p class="text-sm text-red-600 mt-1">{{ c.a }}</p>
-          </details>
-        </div>
+      <div class="mb-8">
+        <p class="font-bold text-gray-800 mb-3">Your turn: work it out on paper, then type your answer</p>
+        <QuizCheck id="l1-mct-mean" />
+        <QuizCheck id="l1-mct-median" />
+        <QuizCheck id="l1-mct-mode" />
       </div>
 
       <p id="outlier" class="text-xs text-red-600 font-semibold tracking-wider scroll-mt-4">12 MIN</p>
@@ -383,6 +394,8 @@
         <div class="rounded-xl bg-gray-900 text-white p-4"><p class="font-bold text-red-400">Mode</p><p class="text-sm">Categories or "most common": sizes, brands, networks</p></div>
       </div>
 
+      <QuizCheck id="l1-mct-choose" />
+
       <p id="mct-python" class="text-xs text-red-600 font-semibold tracking-wider">10 MIN</p>
       <h4 class="text-xl font-bold text-gray-800 mb-2">Do it in Python</h4>
       <p class="text-gray-600">Python's built-in <code>statistics</code> module needs no install.</p>
@@ -410,12 +423,11 @@
           A boda boda rider earned this much each day last week (KSh): 800, 1200, 950, 1200, 600,
           1500, 1200. In pairs, find the mean, median and mode by hand, then check in Python.
         </p>
-        <button class="mt-3 text-sm text-red-600 font-semibold" @click="showAnswers = !showAnswers">
-          {{ showAnswers ? 'Hide answers' : 'Show answers' }}
-        </button>
-        <p v-if="showAnswers" class="text-sm text-gray-700 mt-2">
-          Mean ≈ KSh 1,064.29 (7,450 ÷ 7) · Median KSh 1,200 · Mode KSh 1,200
-        </p>
+      </div>
+      <div class="mt-4">
+        <QuizCheck id="l1-act-mean" />
+        <QuizCheck id="l1-act-median" />
+        <QuizCheck id="l1-act-mode" />
       </div>
     </section>
 
@@ -423,12 +435,8 @@
     <section id="wrap" class="py-10 border-t border-gray-200">
       <span class="text-red-600 text-sm tracking-wider">WRAP-UP · 2 MIN</span>
       <h3 class="text-3xl font-black text-gray-900 my-3">Exit <span class="text-red-600">questions</span></h3>
-      <div class="space-y-3">
-        <details v-for="q in exitQs" :key="q.q" class="rounded-xl border border-gray-200 p-4 bg-white">
-          <summary class="font-semibold text-gray-800 cursor-pointer">{{ q.q }}</summary>
-          <p class="text-gray-600 mt-2">{{ q.a }}</p>
-        </details>
-      </div>
+      <QuizCheck id="l1-exit-marks" />
+      <QuizCheck id="l1-exit-dress" />
       <div class="bg-gray-50 rounded-2xl p-5 border border-gray-200 mt-6">
         <p class="font-bold text-gray-800">Homework</p>
         <p class="text-gray-700">
@@ -455,6 +463,11 @@
 import { computed, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import CodeBlock from '@/components/CodeBlock.vue'
+import QuizCheck from '@/components/game/QuizCheck.vue'
+import XpBar from '@/components/game/XpBar.vue'
+import ToastStack from '@/components/game/ToastStack.vue'
+import DataTypeSorter from '@/components/game/DataTypeSorter.vue'
+import OutcomeList from '@/components/game/OutcomeList.vue'
 
 const agenda = [
   { id: 'venv', time: '0:00–0:10 · Python', title: 'Set up a venv & run app.py' },
@@ -622,7 +635,6 @@ networks = ["Safaricom", "Airtel", "Safaricom", "Telkom", "Safaricom"]
 print("Most common network:", statistics.mode(networks))`
 
 const userInput = ref('100, 80, 120, 100, 150')
-const showAnswers = ref(false)
 const showPractice = ref(false)
 
 const practiceCode = `food = "chapati"
@@ -631,21 +643,6 @@ times_per_week = 5
 
 weekly_spend = price * times_per_week
 print("I spend KSh", weekly_spend, "a week on", food)`
-
-const dataQuiz = [
-  { item: 'Number of siblings', answer: 'Numerical, discrete' },
-  { item: 'Weight in kg', answer: 'Numerical, continuous' },
-  { item: 'County you live in', answer: 'Categorical, nominal' },
-  { item: 'KCSE grade (A to E)', answer: 'Categorical, ordinal' },
-  { item: 'Boda rides per day', answer: 'Numerical, discrete' },
-  { item: 'Customer rating, 1 to 5 stars', answer: 'Categorical, ordinal' },
-]
-
-const mctChecks = [
-  { q: 'Mean of 4, 8, 6, 10, 2', a: '30 ÷ 5 = 6' },
-  { q: 'Median of 7, 3, 9, 1', a: 'Sorted 1, 3, 7, 9 → (3 + 7) ÷ 2 = 5' },
-  { q: 'Mode of red, blue, red, green, blue, red', a: 'Red (appears 3 times)' },
-]
 
 const calc = computed(() => {
   const nums = userInput.value
@@ -669,9 +666,4 @@ function fmt(x) {
   return Number.isNaN(x) ? '–' : Number(x.toFixed(2)).toLocaleString()
 }
 
-const exitQs = [
-  { q: 'What does (venv) at the start of the terminal tell you?', a: 'The virtual environment is active.' },
-  { q: 'Marks: 40, 50, 60, 70, 380. Which measure best describes a typical student?', a: 'Median = 60. 380 is an outlier that pulls the mean up to 120.' },
-  { q: 'Which measure would a boutique use to decide which dress size to stock most?', a: 'Mode.' },
-]
 </script>
