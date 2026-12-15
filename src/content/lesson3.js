@@ -16,6 +16,8 @@
 //     { type: 'image', src: '/lessons/...', alt: '...' }
 //     { type: 'task', title: '...', text: '...', answer: '...' }  practice box; answer is hidden until clicked
 //     { type: 'answerCode', label: '...', code: `...` } code shown only after clicking "Show answer"
+//     { type: 'check', id: 'l3-...' }                  a graded question from src/content/game/lesson3.js
+//     { type: 'game', name: 'OutlierHunter' }          a mini-game
 
 export const lesson = {
   number: 3,
@@ -84,12 +86,9 @@ pop = households["Population"]
 print("Largest:", pop.max())     # notice anything odd? We come back to this
 print("Smallest:", pop.min())`,
       },
-      {
-        type: 'task',
-        title: 'Practice question (8 min)',
-        text: 'Load the gender table with load("gender"). Print how many rows and columns it has, its column names, and the largest value in the Female column.',
-        answer: '(48, 5): 47 counties plus a total row. Columns: County, Male, Female, Intersex, Total. The largest Female value is 24,014,716, which is the national total row, not a county. Watch for it in the next part.',
-      },
+      { type: 'note', text: 'Practice question (8 min): load the gender table with load("gender"). Print how many rows and columns it has, its column names, and the largest value in the Female column. Then answer the checks below.' },
+      { type: 'check', id: 'l3-py-rows' },
+      { type: 'check', id: 'l3-py-col' },
       {
         type: 'answerCode',
         label: 'answer.py',
@@ -130,6 +129,8 @@ counties = households[households["County"] != "Kenya"].copy()   # drop the total
 print(counties.shape)   # (47, 4)`,
       },
       { type: 'p', text: 'This table counts people living in households (47.2 million), slightly fewer than the census headline of 47.6 million. People in institutions, travellers and people without a home on census night are not included. Always check what a table counts before comparing it with another.' },
+      { type: 'check', id: 'l3-clean-why' },
+      { type: 'check', id: 'l3-clean-strip' },
     ],
   },
   {
@@ -174,6 +175,8 @@ print("Smallest:", smallest["County"], smallest["AverageHouseholdSize"])   # Nai
 print("Largest: ", largest["County"], largest["AverageHouseholdSize"])     # Mandera 6.9`,
       },
       { type: 'p', text: 'Household size has a mean of 4.23 and a median of 4.3, so it is roughly symmetric. With decimal data like this, the mode is rarely the most useful summary.' },
+      { type: 'check', id: 'l3-mct-above' },
+      { type: 'check', id: 'l3-mct-shape' },
     ],
   },
   {
@@ -220,6 +223,9 @@ print(iqr_outliers(counties, "Population"))            # Kiambu, Nakuru, Nairobi
 print(iqr_outliers(counties, "AverageHouseholdSize"))  # Mandera`,
       },
       { type: 'image', src: '/lessons/diagrams/l3_fences.png', alt: 'Box plot of average household size with the IQR fences at 1.78 and 6.38 and Mandera at 6.9 marked as an outlier' },
+      { type: 'check', id: 'l3-mov-fence' },
+      { type: 'p', text: 'Now hunt them yourself on three real census measures.' },
+      { type: 'game', name: 'OutlierHunter' },
       { type: 'p', text: 'Which varies more: population (SD about 685,000 people) or household size (SD about 0.88 people)? We cannot compare them directly because the units and scales differ. The coefficient of variation (CV) is the SD as a percentage of the mean, so it has no units.' },
       {
         type: 'code',
@@ -232,6 +238,7 @@ print("CV of population:    ", round(cv(pop), 1), "%")    # 68.2
 print("CV of household size:", round(cv(size), 1), "%")   # 20.9`,
       },
       { type: 'note', text: 'Counties differ hugely in how many people they have (CV about 68%), but much less in how those people live together (CV about 21%).' },
+      { type: 'check', id: 'l3-mov-cv' },
       { type: 'image', src: '/lessons/lesson3/spread.png', alt: 'Histogram of county population with the mean right of the median, and a box plot of household size with Mandera as an outlier' },
       {
         type: 'code',
@@ -306,6 +313,8 @@ print(by_region)`,
           'Nairobi\'s SD is NaN (not a number): a group with one county has no spread to measure. Sample SD needs at least two values.',
         ],
       },
+      { type: 'check', id: 'l3-grp-largest' },
+      { type: 'check', id: 'l3-grp-nan' },
     ],
   },
   {
@@ -315,25 +324,9 @@ print(by_region)`,
     title: 'What the numbers',
     highlight: 'mean',
     blocks: [
-      { type: 'p', text: 'Discuss in pairs, then share.' },
-      {
-        type: 'task',
-        title: 'A ministry plans school and clinic capacity using "the average county population". Why is that risky?',
-        text: '',
-        answer: 'The mean is pulled up by Nairobi, Kiambu and Nakuru, and 29 of 47 counties are below it. Use the median for a typical county, and plan the three outliers separately.',
-      },
-      {
-        type: 'task',
-        title: 'A housing programme designs one standard house for "the average household of about 4 people". Who does that fail?',
-        text: '',
-        answer: 'North Eastern households average over 6 people; Nairobi and Central under 3.5. Check the spread by region, not just the national mean.',
-      },
-      {
-        type: 'task',
-        title: 'Why did we need the CV to compare population and household size?',
-        text: '',
-        answer: 'They are in different units and on very different scales; the CV puts both on a percentage scale.',
-      },
+      { type: 'p', text: 'Discuss each one in pairs first, then lock in your answer.' },
+      { type: 'check', id: 'l3-mean-plan' },
+      { type: 'check', id: 'l3-mean-house' },
     ],
   },
   {
@@ -353,12 +346,10 @@ print(by_region)`,
           'Use iqr_outliers to find the outlier counties. What do most of them have in common?',
         ],
       },
-      {
-        type: 'task',
-        title: 'Answer check',
-        text: '',
-        answer: 'Mean 99.2, median 98.7, SD 6.2, IQR 4.9: most counties have slightly more females than males. The outliers are Garissa (about 120), Wajir, Marsabit, Lamu and Isiolo, all above 100 and mostly arid and semi-arid northern and coastal counties. Possible reasons to discuss as questions, not conclusions: male migration for work, pastoralist livelihoods, security deployments.',
-      },
+      { type: 'check', id: 'l3-act-mean' },
+      { type: 'check', id: 'l3-act-median' },
+      { type: 'check', id: 'l3-act-count' },
+      { type: 'check', id: 'l3-act-side' },
       {
         type: 'answerCode',
         label: 'answer.py',

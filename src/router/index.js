@@ -8,6 +8,7 @@ import PythonStatsLesson from '@/views/PythonStatsLesson.vue'
 import VisualizeVariationLesson from '@/views/VisualizeVariationLesson.vue'
 import VisualizationLesson from '@/views/VisualizationLesson.vue'
 import RealDataLesson from '@/views/RealDataLesson.vue'
+import ProbabilityLesson from '@/views/ProbabilityLesson.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -42,6 +43,11 @@ const router = createRouter({
       path: '/basics/real-data',
       name: 'basics-real-data',
       component: RealDataLesson,
+    },
+    {
+      path: '/basics/probability',
+      name: 'basics-probability',
+      component: ProbabilityLesson,
     },
     {
       path: '/basics/visualization',
